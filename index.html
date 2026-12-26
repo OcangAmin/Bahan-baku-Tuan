@@ -95,7 +95,7 @@
     }
   }
 
-  *, *::before, *::after { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
   html, body { margin: 0; }
   body {
@@ -168,7 +168,7 @@
     text-align: left;
     cursor: pointer;
     min-width: 0;
-    transition: color var(--motion-150) ease, border-color var(--motion-150) ease;
+    transition: scale var(--motion-150) var(--ease-out), color var(--motion-150) ease, border-color var(--motion-150) ease;
   }
   .step:hover { color: var(--foreground); }
   .step-no {
@@ -208,8 +208,9 @@
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--motion-150) ease, border-color var(--motion-150) ease, color var(--motion-150) ease;
+    transition: scale var(--motion-150) var(--ease-out), background-color var(--motion-150) ease, border-color var(--motion-150) ease, color var(--motion-150) ease;
   }
+  :is(.btn, .icon-btn, .step, .inline-display):active:not(:disabled) { scale: .96; }
   .btn:hover { border-color: var(--fg-secondary); }
   .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -231,7 +232,7 @@
     background: transparent;
     color: var(--fg-secondary);
     cursor: pointer;
-    transition: background-color var(--motion-150) ease, border-color var(--motion-150) ease, color var(--motion-150) ease;
+    transition: scale var(--motion-150) var(--ease-out), background-color var(--motion-150) ease, border-color var(--motion-150) ease, color var(--motion-150) ease;
   }
   .icon-btn svg { width: 20px; height: 20px; }
   .icon-btn:hover { color: var(--foreground); border-color: var(--border-l2); background: var(--surface-l0); }
@@ -1694,6 +1695,8 @@
   const startStep = STEPS.includes(hashStep) ? hashStep : state.step;
   history.replaceState({ step: startStep }, "", `#${startStep}`);
   showStep(startStep, { push: false, focus: false });
+
+  document.addEventListener("touchstart", () => {}, { passive: true }); // iOS: menghidupkan :active
 </script>
 
 </body>
